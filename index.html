@@ -1,54 +1,52 @@
-import SwiftUI
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazer Racer: Privacy Policy and Support</title>
+<style>
+body { margin: 0; background: #0d0820; color: #f3eaff; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.2; color: #ff5aa9; }
+h2 { margin: 40px 0 8px; font-size: 24px; line-height: 1.3; color: #38e1ff; }
+h3 { margin: 24px 0 4px; font-size: 18px; }
+p { margin: 0 0 12px; }
+a { color: #ffd166; }
+.date { color: #b9abdc; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Lazer Racer</h1>
+<p>A synthwave racing game for iPhone.</p>
 
-struct SettingsView: View {
-    /// The page with the privacy policy and support. The same address goes into App Store Connect.
-    private static let privacyPage = URL(string: "https://lesterbanjo.github.io/lazerracer-support/")!
-    private static let contact = URL(string: "mailto:Leslie.bayne@icloud.com?subject=Lazer%20Racer")!
+<h2 id="privacy">Privacy policy</h2>
+<p>Lazer Racer does not collect, store or share any personal data.</p>
 
-    let store: GameStore
-    @Environment(\.dismiss) private var dismiss
-    @State private var asksForReset = false
+<h3>Your progress</h3>
+<p>Money, cars, upgrades and settings are saved in a file on your iPhone. The developer can't see it. If you back up your iPhone, the file may be part of that backup, which is handled by Apple.</p>
 
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    if MusicPlayer.shared.hasSongs {
-                        Toggle("Music", isOn: Binding(
-                            get: { store.state.musicOn }, set: { store.setMusic($0) }
-                        ))
-                    }
-                    Toggle("Vibration", isOn: Binding(
-                        get: { store.state.hapticsOn }, set: { store.setHaptics($0) }
-                    ))
-                }
-                Section {
-                    Link("Privacy policy and support", destination: SettingsView.privacyPage)
-                    Link("Contact", destination: SettingsView.contact)
-                }
-                Section {
-                    Button("Reset everything", role: .destructive) { asksForReset = true }
-                } footer: {
-                    Text("Deletes all progress, including prestige. This can't be undone.")
-                }
-            }
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                }
-            }
-            .alert("Reset everything?", isPresented: $asksForReset) {
-                Button("Reset", role: .destructive) {
-                    store.resetEverything()
-                    dismiss()
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("All cars, money and leagues will be gone.")
-            }
-        }
-        .preferredColorScheme(.dark)
-    }
-}
+<h3>No data leaves the game</h3>
+<p>The game has no accounts, no analytics, no advertising and no third-party services. You can race without an internet connection. The links in Settings open your browser and your email app.</p>
+
+<h3>Children</h3>
+<p>The game collects no data from anyone, including children.</p>
+
+<h3>If you send an email</h3>
+<p>Your address and message are only used to answer you.</p>
+
+<h3>Changes</h3>
+<p>If this policy changes, the new version will be published on this page.</p>
+
+<h2 id="support">Support</h2>
+<h3>How do I open the next track?</h3>
+<p>Finish in the top three.</p>
+<h3>How do I start over?</h3>
+<p>Open Settings and tap Reset everything. This deletes all progress and can't be undone. Deleting the game also deletes your progress.</p>
+<h3>Contact</h3>
+<p>Questions, ideas or bugs: <a href="mailto:Leslie.bayne@icloud.com">Leslie.bayne@icloud.com</a></p>
+
+<p class="date">Last updated: 23 December 2026</p>
+</main>
+</body>
+</html>
