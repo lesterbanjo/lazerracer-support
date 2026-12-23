@@ -1,0 +1,54 @@
+import SwiftUI
+
+struct SettingsView: View {
+    /// The page with the privacy policy and support. The same address goes into App Store Connect.
+    private static let privacyPage = URL(string: "https://lesterbanjo.github.io/lazerracer-support/")!
+    private static let contact = URL(string: "mailto:Leslie.bayne@icloud.com?subject=Lazer%20Racer")!
+
+    let store: GameStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var asksForReset = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    if MusicPlayer.shared.hasSongs {
+                        Toggle("Music", isOn: Binding(
+                            get: { store.state.musicOn }, set: { store.setMusic($0) }
+                        ))
+                    }
+                    Toggle("Vibration", isOn: Binding(
+                        get: { store.state.hapticsOn }, set: { store.setHaptics($0) }
+                    ))
+                }
+                Section {
+                    Link("Privacy policy and support", destination: SettingsView.privacyPage)
+                    Link("Contact", destination: SettingsView.contact)
+                }
+                Section {
+                    Button("Reset everything", role: .destructive) { asksForReset = true }
+                } footer: {
+                    Text("Deletes all progress, including prestige. This can't be undone.")
+                }
+            }
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            .alert("Reset everything?", isPresented: $asksForReset) {
+                Button("Reset", role: .destructive) {
+                    store.resetEverything()
+                    dismiss()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("All cars, money and leagues will be gone.")
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+}
